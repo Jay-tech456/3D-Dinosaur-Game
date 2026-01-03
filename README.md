@@ -19,14 +19,50 @@ A thrilling 3D twist on the classic Chrome Dinosaur game, built with Unreal Engi
 
 ## 🚀 Quick Start
 
-### Prerequisites
-- Unreal Engine 5.5 installed on your system
+### Option 1: Python Version (Recommended for Local Play)
 
-### Installation & Running
+#### Prerequisites
+- Python 3.8+ installed on your system
+- pip package manager
+
+#### Installation & Running
 1. Clone this repository:
    ```bash
    git clone https://github.com/Jay-tech456/3D-Dinosaur-Game.git
    cd 3D-Dinosaur-Game
+   ```
+
+2. Switch to Python version branch:
+   ```bash
+   git checkout python-version
+   ```
+
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Run the game:
+   ```bash
+   python dino_game.py
+   ```
+
+5. Play the game:
+   - Use SPACEBAR to jump and avoid obstacles
+   - Press R to restart when game over
+   - Press ESC to quit
+
+### Option 2: Unreal Engine Version
+
+#### Prerequisites
+- Unreal Engine 5.5 installed on your system
+
+#### Installation & Running
+1. Clone this repository and checkout main branch:
+   ```bash
+   git clone https://github.com/Jay-tech456/3D-Dinosaur-Game.git
+   cd 3D-Dinosaur-Game
+   git checkout main  # or stay on default branch
    ```
 
 2. Open the project in Unreal Engine:
