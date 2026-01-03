@@ -1,0 +1,104 @@
+{
+  "Type": "Map",
+  "Properties": {
+    "WorldSettings": {
+      "GameModeOverride": "/Game/DinoGame/Blueprints/BP_DinoGameMode.BP_DinoGameMode_C"
+    },
+    "Actors": [
+      {
+        "Type": "BP_ObstacleSpawner_C",
+        "Name": "ObstacleSpawner",
+        "Location": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        }
+      },
+      {
+        "Type": "DirectionalLight",
+        "Name": "DirectionalLight",
+        "Location": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 1000.0
+        },
+        "Rotation": {
+          "Pitch": -45.0,
+          "Yaw": 0.0,
+          "Roll": 0.0
+        },
+        "Properties": {
+          "LightComponent": {
+            "Intensity": 3.0,
+            "LightColor": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0
+            }
+          }
+        }
+      },
+      {
+        "Type": "SkyLight",
+        "Name": "SkyLight",
+        "Location": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "Properties": {
+          "LightComponent": {
+            "Intensity": 1.0
+          }
+        }
+      },
+      {
+        "Type": "AtmosphericFog",
+        "Name": "AtmosphericFog",
+        "Location": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        }
+      },
+      {
+        "Type": "PlayerStart",
+        "Name": "PlayerStart",
+        "Location": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 100.0
+        }
+      },
+      {
+        "Type": "CameraActor",
+        "Name": "GameCamera",
+        "Location": {
+          "X": 500.0,
+          "Y": 500.0,
+          "Z": 300.0
+        },
+        "Rotation": {
+          "Pitch": -15.0,
+          "Yaw": -135.0,
+          "Roll": 0.0
+        }
+      },
+      {
+        "Type": "Floor",
+        "Name": "GameFloor",
+        "Location": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "Scale": {
+          "X": 20.0,
+          "Y": 20.0,
+          "Z": 1.0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_objects_": [
+    {
+      "ObjectClass": "BlueprintGeneratedClass",
+      "ObjectName": "BP_DinoCharacter_C",
+      "Properties": {
+        "CapsuleComponent": {
+          "CapsuleHalfHeight": 96.0,
+          "CapsuleRadius": 42.0
+        },
+        "CharacterMovement": {
+          "bOrientRotationToMovement": true,
+          "RotationRate": {
+            "Pitch": 0.0,
+            "Yaw": 540.0,
+            "Roll": 0.0
+          },
+          "JumpZVelocity": 600.0,
+          "AirControl": 0.2
+        }
+      },
+      "Functions": [
+        {
+          "Name": "ExecuteUbergraph_BP_DinoCharacter",
+          "Parameters": [
+            {
+              "Name": "EntryPoint",
+              "Type": "int32"
+            }
+          ],
+          "Nodes": [
+            {
+              "NodeType": "Event",
+              "EventName": "Event BeginPlay",
+              "Then": {
+                "NodeType": "CallFunction",
+                "FunctionName": "StartRandomMovement"
+              }
+            },
+            {
+              "NodeType": "CustomEvent",
+              "EventName": "StartRandomMovement",
+              "Then": {
+                "NodeType": "Sequence",
+                "Then0": {
+                  "NodeType": "Delay",
+                  "Duration": {
+                    "NodeType": "RandomFloatInRange",
+                    "Min": 0.5,
+                    "Max": 3.0
+                  },
+                  "Then": {
+                    "NodeType": "CallFunction",
+                    "FunctionName": "AddMovementInput",
+                    "Parameters": {
+                      "WorldDirection": {
+                        "NodeType": "RandomUnitVector"
+                      },
+                      "ScaleValue": {
+                        "NodeType": "RandomFloatInRange",
+                        "Min": 0.3,
+                        "Max": 1.0
+                      }
+                    }
+                  }
+                },
+                "Then1": {
+                  "NodeType": "CallFunction",
+                  "FunctionName": "StartRandomMovement"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

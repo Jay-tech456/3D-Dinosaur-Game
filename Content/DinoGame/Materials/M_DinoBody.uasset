@@ -1,0 +1,35 @@
+{
+  "_objects_": [
+    {
+      "ObjectClass": "Material",
+      "ObjectName": "M_DinoBody",
+      "Properties": {
+        "MaterialDomain": "MD_Surface",
+        "BlendMode": "BLEND_Opaque",
+        "TwoSided": false,
+        "BaseColor": {
+          "Constant": {
+            "R": 0.1,
+            "G": 0.8,
+            "B": 0.1,
+            "A": 1.0
+          }
+        },
+        "Metallic": {
+          "Constant": 0.0
+        },
+        "Roughness": {
+          "Constant": 0.5
+        },
+        "EmissiveColor": {
+          "Constant": {
+            "R": 0.0,
+            "G": 0.0,
+            "B": 0.0,
+            "A": 1.0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "_objects_": [
+    {
+      "ObjectClass": "BlueprintGeneratedClass",
+      "ObjectName": "BP_ObstacleSpawner_C",
+      "Properties": {
+        "ObstacleTypes": [
+          "/Engine/BasicShapes/Cube.Cube",
+          "/Engine/BasicShapes/Sphere.Sphere",
+          "/Engine/BasicShapes/Cylinder.Cylinder",
+          "/Engine/BasicShapes/Cone.Cone"
+        ],
+        "SpawnRate": 2.0,
+        "SpawnDistance": 1500.0,
+        "ObstacleSpeed": 800.0
+      },
+      "Functions": [
+        {
+          "Name": "ExecuteUbergraph_BP_ObstacleSpawner",
+          "Parameters": [
+            {
+              "Name": "EntryPoint",
+              "Type": "int32"
+            }
+          ],
+          "Nodes": [
+            {
+              "NodeType": "Event",
+              "EventName": "Event BeginPlay",
+              "Then": {
+                "NodeType": "CallFunction",
+                "FunctionName": "StartSpawning"
+              }
+            },
+            {
+              "NodeType": "CustomEvent",
+              "EventName": "StartSpawning",
+              "Then": {
+                "NodeType": "Sequence",
+                "Then0": {
+                  "NodeType": "Delay",
+                  "Duration": {
+                    "NodeType": "Divide",
+                    "A": 1.0,
+                    "B": {
+                      "NodeType": "Get",
+                      "Property": "SpawnRate"
+                    }
+                  },
+                  "Then": {
+                    "NodeType": "CallFunction",
+                    "FunctionName": "SpawnObstacle"
+                  }
+                },
+                "Then1": {
+                  "NodeType": "CallFunction",
+                  "FunctionName": "StartSpawning"
+                }
+              }
+            },
+            {
+              "NodeType": "Function",
+              "Name": "SpawnObstacle",
+              "Then": {
+                "NodeType": "Sequence",
+                "Then0": {
+                  "NodeType": "SpawnActor",
+                  "Class": {
+                    "NodeType": "Get",
+                    "Property": "ObstacleTypes",
+                    "Index": {
+                      "NodeType": "RandomIntegerInRange",
+                      "Min": 0,
+                      "Max": {
+                        "NodeType": "Length",
+                        "Array": {
+                          "NodeType": "Get",
+                          "Property": "ObstacleTypes"
+                        }
+                      }
+                    }
+                  },
+                  "Location": {
+                    "X": {
+                      "NodeType": "RandomFloatInRange",
+                      "Min": -500.0,
+                      "Max": 500.0
+                    },
+                    "Y": {
+                      "NodeType": "RandomFloatInRange",
+                      "Min": -500.0,
+                      "Max": 500.0
+                    },
+                    "Z": {
+                      "NodeType": "RandomFloatInRange",
+                      "Min": 50.0,
+                      "Max": 200.0
+                    }
+                  },
+                  "Rotation": {
+                    "Pitch": {
+                      "NodeType": "RandomFloatInRange",
+                      "Min": 0.0,
+                      "Max": 360.0
+                    },
+                    "Yaw": {
+                      "NodeType": "RandomFloatInRange",
+                      "Min": 0.0,
+                      "Max": 360.0
+                    },
+                    "Roll": {
+                      "NodeType": "RandomFloatInRange",
+                      "Min": 0.0,
+                      "Max": 360.0
+                    }
+                  },
+                  "Scale": {
+                    "X": {
+                      "NodeType": "RandomFloatInRange",
+                      "Min": 0.5,
+                      "Max": 2.0
+                    },
+                    "Y": {
+                      "NodeType": "RandomFloatInRange",
+                      "Min": 0.5,
+                      "Max": 2.0
+                    },
+                    "Z": {
+                      "NodeType": "RandomFloatInRange",
+                      "Min": 0.5,
+                      "Max": 2.0
+                    }
+                  },
+                  "Then": {
+                    "NodeType": "CallFunction",
+                    "FunctionName": "AddMovement",
+                    "Target": {
+                      "NodeType": "LastSpawnedActor"
+                    },
+                    "Parameters": {
+                      "Movement": {
+                        "X": 0.0,
+                        "Y": 0.0,
+                        "Z": {
+                          "NodeType": "Negate",
+                          "Value": {
+                            "NodeType": "Get",
+                            "Property": "ObstacleSpeed"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

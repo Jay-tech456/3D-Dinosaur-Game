@@ -1,0 +1,65 @@
+{
+  "_objects_": [
+    {
+      "ObjectClass": "BlueprintGeneratedClass",
+      "ObjectName": "BP_DinoPlayerController_C",
+      "Properties": {
+        "bShowMouseCursor": false,
+        "bEnableClickEvents": false,
+        "bEnableMouseOverEvents": false
+      },
+      "Functions": [
+        {
+          "Name": "ExecuteUbergraph_BP_DinoPlayerController",
+          "Parameters": [
+            {
+              "Name": "EntryPoint",
+              "Type": "int32"
+            }
+          ],
+          "Nodes": [
+            {
+              "NodeType": "Event",
+              "EventName": "Event BeginPlay",
+              "Then": {
+                "NodeType": "CallFunction",
+                "FunctionName": "SetupInput"
+              }
+            },
+            {
+              "NodeType": "CustomEvent",
+              "EventName": "SetupInput",
+              "Then": {
+                "NodeType": "CallFunction",
+                "FunctionName": "EnableInput",
+                "Parameters": {
+                  "PlayerController": {
+                    "NodeType": "Self"
+                  }
+                }
+              }
+            },
+            {
+              "NodeType": "InputAction",
+              "InputName": "JumpAction",
+              "EventType": "Pressed",
+              "Then": {
+                "NodeType": "CallFunction",
+                "FunctionName": "Jump",
+                "Target": {
+                  "NodeType": "GetPlayerCharacter"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "InputActions": [
+        {
+          "ActionName": "JumpAction",
+          "Key": "SpaceBar"
+        }
+      ]
+    }
+  ]
+}

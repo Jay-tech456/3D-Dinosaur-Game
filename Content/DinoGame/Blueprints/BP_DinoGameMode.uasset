@@ -1,0 +1,12 @@
+{
+  "_objects_": [
+    {
+      "ObjectClass": "BlueprintGeneratedClass",
+      "ObjectName": "BP_DinoGameMode_C",
+      "Properties": {
+        "DefaultPawnClass": "/Game/DinoGame/Blueprints/BP_DinoCharacter.BP_DinoCharacter_C",
+        "PlayerControllerClass": "/Game/DinoGame/Blueprints/BP_DinoPlayerController.BP_DinoPlayerController_C"
+      }
+    }
+  ]
+}
